@@ -1,2 +1,5 @@
-# 本项目无第三方依赖，仅使用Python标准库
+# CLI版本无第三方依赖，仅使用Python标准库
+# Web版本需要安装Flask
+flask>=2.0.0
+
 # Python版本要求：3.7+

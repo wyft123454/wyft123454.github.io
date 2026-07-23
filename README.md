@@ -1,6 +1,6 @@
-# 本地图书档案管理 CLI 工具
+# 本地图书档案管理系统
 
-> 一款轻量级命令行个人藏书管理工具，基于 Python + 本地 JSON 存储，零依赖、开箱即用。
+> 轻量级个人藏书管理工具，支持 **命令行（CLI）** 和 **Web网页版** 双模式，基于 Python + 本地 JSON 存储，开箱即用。
 
 ## 项目简介
 
@@ -37,7 +37,7 @@ git clone <你的仓库地址>
 cd book-manager-cli
 ```
 
-### 2. 运行程序
+### 2. 运行命令行版（CLI）
 
 ```bash
 python main.py
@@ -45,7 +45,19 @@ python main.py
 
 启动后将进入菜单式交互界面，按数字编号选择对应功能即可。
 
-### 3. 运行单元测试
+### 3. 运行网页版（Web）
+
+```bash
+# 安装依赖（仅需一次）
+pip install -r requirements.txt
+
+# 启动Web服务
+python app.py
+```
+
+启动后浏览器访问：**http://localhost:5000**
+
+### 4. 运行单元测试
 
 ```bash
 python -m unittest tests/test_book_manager.py -v
@@ -55,19 +67,25 @@ python -m unittest tests/test_book_manager.py -v
 
 ```
 book-manager-cli/
-├── main.py                  # 程序入口
-├── cli.py                   # 命令行交互界面（组员3）
-├── book_manager.py          # 图书管理核心业务逻辑（组员2）
-├── storage.py               # JSON数据存储模块（组员1）
-├── search_export.py         # 检索筛选与导出模块（组员3）
-├── exceptions.py            # 全局异常定义（组员1）
+├── main.py                  # CLI版入口
+├── app.py                   # Web版后端（Flask）
+├── cli.py                   # 命令行交互界面
+├── book_manager.py          # 图书管理核心业务逻辑
+├── storage.py               # JSON数据存储模块
+├── search_export.py         # 检索筛选与导出模块
+├── exceptions.py            # 全局异常定义
 ├── requirements.txt         # 依赖说明
 ├── LICENSE                  # 开源协议
-├── README.md                # 项目说明文档（组员4）
+├── README.md                # 项目说明文档
+├── templates/               # Web版页面模板
+│   ├── index.html           # 首页-图书列表
+│   └── edit.html            # 新增/编辑表单
+├── static/                  # Web版静态资源
+│   └── style.css            # 样式文件
 ├── data/                    # 数据文件目录（自动生成）
 │   └── books.json           # 图书数据文件
 ├── export/                  # 导出文件目录（自动生成）
-└── tests/                   # 单元测试目录（组员4）
+└── tests/                   # 单元测试目录
     └── test_book_manager.py # 完整测试用例
 ```
 
